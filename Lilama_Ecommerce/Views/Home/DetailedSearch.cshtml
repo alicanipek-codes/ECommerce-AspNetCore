@@ -1,0 +1,132 @@
+﻿@{
+    ViewData["Title"] = "DetailedSearch";
+    Layout = "~/Views/Shared/DefaultLayout.cshtml";
+}
+
+<!-- Single product area start  -->
+<div class="shop-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-3 col-md-3 col-lg-3"></div>  @*soldan 3lük alan verdik*@
+            <div class="col-sm-3 col-md-6 col-lg-6">        @*medium ve large ekranı 6lık yaptık*@
+                <div class="shop-by">
+                    <h3>Arama Kriterlerinizi Giriniz</h3>
+                </div>
+                <div class="all-shop-cat">
+                    <form action="/Home/DProducts" method="post">       @*başka bir sayfaya yönlendirerek açalım*@
+
+                        @*kategorilerin dropdownlist ile verildiği kısım*@
+                        <div class="single-shop-cat" style="border-color:black;">
+
+
+                            
+                            @{
+                                List<SelectListItem> kList = new List<SelectListItem>();  //list tanımla dropdown için
+
+                                @foreach (var item in ViewBag.Categories as List<Category>)     //viewbag.categories için as ile category dönüşümü yap
+                                {
+                                    SelectListItem selectListItem = new SelectListItem();  //dolduracağım listeyi new ile tanımla
+                                    selectListItem.Text = item.CategoryName;               //category adını bas
+                                    selectListItem.Value = item.CategoryID.ToString();     //ID sini bas
+                                    kList.Add(selectListItem);                             //bu list kList'e ekle.
+
+                                }
+
+                           }
+                           <h3>
+                               <span style="background-color:black;color:white;"> KATEGORİ SEÇİNİZ</span> 
+                               @Html.DropDownList("CategoryID", new SelectList(kList,"Value" ,"Text"))
+                           </h3>
+                            @*@Html.DropDownList ile categoryId yakalatıcaz. 
+
+                             new SelectList seçerek liste halinde getiricez. Ve kList'i bas deyip Value ile ID yakala, text ile de categoryname'ini yakala demiş olucaz.
+
+                            *@
+
+                            <br     />
+
+                             <hr style="border-color:black" />
+
+                             @*markaların checkbox ile verilen kısmı*@
+
+                            <h3>
+                                <span style="background-color:black;color:white"> MARKA SEÇİNİZ </span>
+
+                            </h3>
+                            <ul>
+                               @foreach (var item in ViewBag.Suppliers as List<Supplier>)
+                                    {
+                                    <li>
+                                        <div class="chack-boutton"> <input type="checkbox" name="SupplierID" value="@item.SupplierID">&nbsp;&nbsp;@item.BrandName
+                                        
+                                        </div>
+                                        <span>
+                                            @{
+                                                iakademi46Context context = new iakademi46Context();    //veritabanına ulaş
+
+                                                int supplierID = item.SupplierID;   //supplierId değişkenine marka ıd sini at.
+
+                                                int quantity = context.Products.Where(p => p.SupplierID == supplierID).Count(); //quantity değişkenine veritabanındaki markadan kaç ürün varsa bas
+                                            }
+                                            <span style="background-color:red;color:white;">(@quantity adet ürün)</span>  @* adet olarak count'u bas*@
+
+                                        </span>
+                                        
+                                    </li>
+                                        
+                                    }
+                               
+                            </ul>
+
+                            <br />
+                            <hr style="border-color:black" />
+
+                            @*fiyat slider kısmı*@
+                            <h3 class="manufacturers">
+                                <span style="background-color:black;color:white;">FİYAT SEÇİNİZ</span>
+                            </h3>
+                            <div class="price_filter">
+                                <div id="slider-range"></div>
+                                <div class="price_slider_amount">
+                                    <p><input type="text" id="amount" name="amount" readonly placeholder="Add Your Price" /></p>
+
+                                </div>
+                            </div>
+
+                            <br />
+                            <hr style="border-color:black;" />
+
+                            
+                            @*radio butonla stok var yok kısmı*@
+                            <div class="price_filter">
+                                <div id="slider-range"></div>
+                                <div class="price_slider_amount">
+
+                                    @Html.RadioButton("IsInStock", "1", new { Value = "1", @checked = true })@*IsInStock= radiobutton gruplandırması, 1 göndereceği değer @checked her zaman seçili olması için *@
+                                    @Html.Label("Stokta Olanlar")   
+
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;          @*Non-Breaking Space zorunlu boşluk için*@
+                                    @Html.RadioButton("IsInStock", "0" ,new {value = "0"})
+                                    @Html.Label("HEPSİ")
+
+                                    
+                                    
+                                </div>
+                            </div>
+                            @*arama butonu koyalım*@
+                            <div class="price_filter">
+                                <div class="price_slider_amount">
+                                    <input type="submit" value="ARA"/>      @* tipi submit ekranda da ara olarak görünen buton*@
+                                </div>
+                            </div>
+
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</div>
+<!--Single product area End  -->

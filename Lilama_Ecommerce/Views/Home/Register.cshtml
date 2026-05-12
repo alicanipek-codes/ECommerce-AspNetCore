@@ -1,0 +1,75 @@
+﻿@model User
+
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/DefaultLayout.cshtml";
+}
+
+
+<!-- create an new account'u alıyoruz.-->
+<div class="loging-areas">
+    <div class="container">
+        <div class="row">
+          
+            <div class="col-sm-12 col-md-6 col-lg-3"></div> <!-- ortalamak için 3 boşluk attım -->
+
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <div class="login-users" style="margin-top:50px;">
+                    <form action="/Home/Register" id="com-form-login" method="post">
+                        @Html.AntiForgeryToken()
+                        <fieldset class="userdata content" style="border-color:black;">
+                            <h2>BİLGİLERİNİZİ GİRİNİZ</h2>
+                            <ul class="form-list">
+
+                                <li>
+                                    <label class="required"><em>*</em>Ad Soyad:</label>
+                                    <div class="input-box" id="com-form-login-username">
+                                        <input type="text" placeholder="Username" class="inputbox" asp-for="NameSurname">
+                                        <span asp-validation-for="NameSurname" class="text-danger"></span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <label class="required"><em>*</em>Email:</label>
+                                    <div class="input-box" id="com-form-login-username">
+                                        <input type="text" placeholder="Lütfen mail adresinizi giriniz" class="inputbox" asp-for="Email">
+                                        <span asp-validation-for="Email" class="text-danger"></span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <label class="required"><em>*</em>Password:</label>
+                                    <div class="input-box" id="com-form-login-username">
+                                        <input type="password" placeholder="Şifrenizi giriniz" class="inputbox" asp-for="Password">
+                                        <span asp-validation-for="Password" class="text-danger"></span>
+
+                                    </div>
+                                </li>
+                                <li>
+                                    <label class="required"><em>*</em>Telefon:</label>
+                                    <div class="input-box" id="com-form-login-username">
+                                        <input type="text" placeholder="Telefonunuzu Giriniz" class="inputbox" asp-for="Telephone">
+                                        <span asp-validation-for="Telephone" class="text-danger"></span>
+
+                                    </div>
+                                </li>
+                                <li>
+                                    <label class="required"><em>*</em>Fatura Adresi:</label>
+                                    <div class="input-box" id="com-form-login-username">
+                                        <textarea type="text" placeholder="Fatura Adresi Giriniz" class="inputbox" asp-for="InvoicesAddress" cols="70" rows="5">
+
+                                        </textarea>
+
+                                    </div>
+                                </li>
+                               
+                            </ul>
+                        </fieldset>
+                        <div class="submit_crt">
+                            <input type="submit" value="ÜYE OL" class="update_cart" name="Submit">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

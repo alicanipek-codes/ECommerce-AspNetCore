@@ -1,0 +1,124 @@
+﻿@model IEnumerable<Activite>
+@{
+    ViewData["Title"] = "ArtAndCulture";
+    Layout = "~/Views/Shared/DefaultLayout.cshtml";
+}
+
+<!-- MODAL — tablonun dışında, container'ın dışında -->
+<div class="modal fade" id="aciklamaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header">
+                <h5 class="modal-title">Açıklama</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalAciklamaText">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Z-INDEX -->
+<style>
+    .modal {
+        z-index: 10005 !important;
+    }
+
+    .modal-backdrop {
+        z-index: 9998 !important;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+
+        <input type="text" id="txt_search" name="name" placeholder="ARAYINIZ" />
+
+        <table class="table table-dark table-hover" id="tableculture">
+            <thead>
+                <tr>
+                    <th scope="col">@Html.DisplayNameFor(model => model.Tur)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.Adi)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.EtkinlikBaslamaTarihi)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.EtkinlikBitisTarihi)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.EtkinlikMerkezi)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.KisaAciklama)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.BiletSatisLinki)</th>
+                    <th scope="col">@Html.DisplayNameFor(model => model.KucukAfis)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Tur</td>
+                        <td>@item.Adi</td>
+                        <td>@item.EtkinlikBaslamaTarihi</td>
+                        <td>@item.EtkinlikBitisTarihi</td>
+                        <td>@item.EtkinlikMerkezi</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-info"
+                                    onclick="aciklamaGoster(this)"
+                                    data-aciklama="@Html.Raw(System.Net.WebUtility.HtmlDecode(item.KisaAciklama).Replace("<br>", " ").Replace("\"", "&quot;"))">
+                                Açıklamayı Oku
+                            </button>
+                        </td>
+                        <td>
+                            @if (item.BiletSatisLinki != null)
+                            {
+                                <a href="@item.BiletSatisLinki" target="_blank" class="btn btn-success">
+                                    ETKİNLİK LİNKİ
+                                </a>
+                            }
+                        </td>
+                        <td style="height:50px;width:250px;">
+                            <img src="@item.KucukAfis" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Sayfa tamamen yüklendiğinde kodun çalışmasını sağlar
+
+        $("#txt_search").on("keyup", function () {
+            // "txt_search" id'li arama kutusuna bir tuş basılıp çekildiğinde (yazma anında) çalışır
+
+            var value = $(this).val().toLowerCase();
+            // Arama kutusuna yazılan metni alır ve küçük harfe çevirir (büyük-küçük harf duyarlılığını kaldırmak için)
+
+            $("#tableculture tr").filter(function () {
+                // "tableculture" id'li tablodaki her bir satırı (tr) tek tek kontrol eder
+
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                // Eğer satırın metni aranan kelimeyi içeriyorsa gösterir, içermiyorsa gizler (toggle)
+            })
+
+            var visibleRowCount = $("#tableculture tr:visible").length;
+            // Filtreleme sonrası tabloda hala görünür (gizlenmemiş) olan satırların sayısını alır
+
+            
+        })
+    })
+</script>
+
+<script>
+    function aciklamaGoster(buton) {
+
+        // Tıklanan butonun data-aciklama değerini al
+        var aciklama = $(buton).data("aciklama");
+
+        // Modal içindeki alana metni yaz
+        $("#modalAciklamaText").text(aciklama);
+
+        // Modalı aç
+        $("#aciklamaModal").modal("show");
+    }
+</script>

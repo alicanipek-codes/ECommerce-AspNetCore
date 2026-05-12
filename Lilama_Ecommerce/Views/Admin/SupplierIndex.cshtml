@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Supplier>
+@*List<Supplier> yerine IENumerable yaptım*@
+
+@{
+	ViewData["Title"] = "SupplierIndex";
+	Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!-- BEGIN CONTENT -->
+<div class="page-content-wrapper">
+
+	<div class="page-content">
+
+		<div class="col-md-2 col-lg-2"></div>		<!--sayfaya soldan 2'lik boşluk attık md için ve lg için-->
+
+		<div class="row" style="margin-top:40px">
+			<div class="col-md-8 col-xs-12 col-sm-12 col-lg-8">
+				<!--xs telefon,sm tablet,lg =büyük ekranda tam ekran olmasını bu şekilde sağladım.-->
+
+				<p>
+					<a asp-action="SupplierCreate" asp-controller="Admin" class="btn btn-success">YENİ MARKA</a>
+
+					@* <a href="/Admin/SupplierCreate" class="btn btn-success">YENİ MARKA</a>*@	
+					@* bu şekilde href ile de yazabiliriz çalışır.*@
+				</p>
+
+				<!-- BEGIN SAMPLE TABLE PORTLET-->
+				<div class="portlet box red">
+					<div class="portlet-title">
+						<div class="caption">
+							<i class="fa fa-cogs"></i>MARKA LİSTESİ
+						</div>
+						<div class="tools">
+							<a href="javascript:;" class="collapse">
+							</a>
+							<a href="#portlet-config" data-toggle="modal" class="config">
+							</a>
+							<a href="javascript:;" class="reload">
+							</a>
+							<a href="javascript:;" class="remove">
+							</a>
+						</div>
+					</div>
+					<div class="portlet-body">
+						<div class="table-scrollable">
+							<table class="table table-hover">
+								<thead>
+									<tr style="background-color:#0C7779;color:white">
+										<th>
+											@Html.DisplayNameFor(model => model.SupplierID)
+										</th>
+										<th>
+											@Html.DisplayNameFor(model => model.BrandName) <!-- displaynamefor ile properytdeki ismi değil formda display ekranına verdiğimiz marka adını verir-->
+										</th>
+										<th>
+											@Html.DisplayNameFor(model => model.PhotoPath)	@*burada fotoğrafların isimlerini tutucaz. çünkü burası başlık*@
+
+										</th>
+										<th>
+											@Html.DisplayNameFor(model => model.Active)
+										</th>
+										<th></th>
+
+									</tr>
+								</thead>
+								<tbody>
+									
+									@foreach (var item in Model)
+									{
+										<tr>
+											<td>
+												@Html.DisplayFor(model => item.SupplierID)
+											</td>
+											<td>
+												<span style="font-size:15px">@Html.DisplayFor(model => item.BrandName)</span>
+											</td>
+											<td>
+												<img src="~/img/resimler/@item.PhotoPath" height="35" width="60"/> @*fotoğrafları satırda yakaladım. foreachle dönerken. @item.photopath yaptım.*@
+											</td>
+											<td>
+												@if (item.Active == true)
+												{
+													<label style="font-size:15px;background-color:green;color:white;">AKTİF</label>
+												}
+												else
+												{
+													<label style="font-size:15px;background-color:red;color:white;">PASİF</label>
+												}
+											</td>
+												<!--Silme ve Düzeltme butonları yapıyoruz. düzeltme SupllierEdit metoduna, silme işlemi de SupllierDelete metoduna gidecek.-->
+											<td>
+												<a asp-action="SupplierEdit" asp-route-id="@item.SupplierID" class="btn btn-primary">DÜZELT</a>
+
+													<a asp-action="SupplierDelete" asp-route-id="@item.SupplierID" class="btn btn-danger">SİL</a>
+											</td>
+											<!-- asp-action:hangi metoda gideceğini söyler -->
+												<!-- asp-route-id ise o metoda gidecek parametreyi söyler.SupplierID,BrandName gibi -->
+										</tr>
+								
+									}
+
+
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<!-- END SAMPLE TABLE PORTLET-->
+			</div>
+
+
+
+		</div>
+
+		<div class="col-md-2 col-lg-2"></div> <!--sayfaya sağdan 2'lik boşluk attık md için ve lg için-->
+
+	</div>
+
+</div>

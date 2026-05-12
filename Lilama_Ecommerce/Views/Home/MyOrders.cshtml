@@ -1,0 +1,78 @@
+﻿
+
+@model IEnumerable<Vw_MyOrder>
+
+@{
+    ViewData["Title"] = "MyOrders";
+    Layout = "~/Views/Shared/DefaultLayout.cshtml";
+}
+
+
+
+<!-- wishlist area start  -->
+<div class="wishlist-wrapper">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 col-md-12 col-lg-12 ">
+
+
+                <div class="cart-wrapper table-responsive">
+                    <table class="shop_table cart ">
+                        <thead>
+                            <tr>
+                                @*buraya siparişin başlıklarını gösterelim*@
+                                <th class="product-name">SİPARİŞ TARİHİ</th>
+                                <th class="product-price">SİPARİŞ NO</th>
+                                <th colspan="2" class="product-quantity">ÜRÜN ADI</th>
+                                <th class="product-quantity">FİYAT</th>
+                                <th class="product-quantity">ADET</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="cart_item">
+
+                                    <td class="product-name">
+                                        <a> @item.OrderDate</a>
+                                    </td>
+
+                                    <td class="product-name">
+                                        <a> @item.OrderGroupGUID</a>
+                                    </td>
+
+                                    <td class="product-name">
+                                        <a> @item.ProductName</a>
+                                    </td>
+
+                                    <td class="product-thumbnail">
+                                        <a href="/Home/Details/@item.ProductID"><img width="114" height="130" alt="04" class="attachment-shop_thumbnail wp-post-image" src="~/img/resimler/@item.PhotoPath"></a>
+                                    </td>
+
+                                    <td class="product-name">
+                                        <a> @item.UnitPrice</a>
+                                    </td>
+                                    <td class="product-name">
+                                        <a> @item.Quantity</a>
+                                    </td>
+
+                                </tr>
+                            }
+
+
+
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- wishlist area end  -->

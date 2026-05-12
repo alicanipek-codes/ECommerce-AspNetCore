@@ -1,0 +1,159 @@
+﻿@model IEnumerable<Category>		
+@*List<Catgory> yerine IENumerable yaptım*@
+
+@{
+ViewData["Title"] = "CategoryIndex";
+Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<!-- BEGIN CONTENT -->
+<div class="page-content-wrapper">
+
+<div class="page-content">
+
+<div class="col-md-2 col-lg-2"></div>		<!--sayfaya soldan 2'lik boşluk attık md için ve lg için-->
+
+<div class="row" style="margin-top:40px">
+<div class="col-md-8 col-xs-12 col-sm-12 col-lg-8">  <!--xs telefon,sm tablet,lg =büyük ekranda tam ekran olmasını bu şekilde sağladım.-->
+
+<p>
+	<a asp-action="CategoryCreate" asp-controller="Admin" class="btn btn-success">YENİ KATEGORİ</a>
+
+	@* <a href="/Admin/CategoryCreate" class="btn btn-success">YENİ KATEGORİ</a>*@	
+	@* bu şekilde href ile de yazabiliriz çalışır.*@
+</p>
+
+<!-- BEGIN SAMPLE TABLE PORTLET-->
+<div class="portlet box red">
+	<div class="portlet-title">
+		<div class="caption">
+			<i class="fa fa-cogs"></i>KATEGORİ LİSTESİ
+		</div>
+		<div class="tools">
+			<a href="javascript:;" class="collapse">
+			</a>
+			<a href="#portlet-config" data-toggle="modal" class="config">
+			</a>
+			<a href="javascript:;" class="reload">
+			</a>
+			<a href="javascript:;" class="remove">
+			</a>
+		</div>
+	</div>
+	<div class="portlet-body">
+		<div class="table-scrollable">
+			<table class="table table-hover">
+				<thead>
+					<tr style="background-color:#0C7779;color:white">
+						<th>
+							@Html.DisplayNameFor(model => model.CategoryID)		
+						</th>
+						<th>
+							@Html.DisplayNameFor(model => model.CategoryName) <!-- displaynamefor ile properytdeki ismi değil formda display ekranına verdiğimiz kategori adını verir-->
+						</th>
+						<th>
+							@Html.DisplayNameFor(model => model.ParentID) <!--ve yukarıda model tanımladığımız için => yapıp propertye ulaşabiliyoruz.-->
+						</th>
+						<th>
+							@Html.DisplayNameFor(model => model.Active)
+						</th>
+						<th></th>
+
+					</tr>
+				</thead>
+				<tbody>
+								<!-- tr'yi bulucam oraya alt ketegori sıralama yapıcaz.-->
+					@foreach (var item in Model.Where(c => c.ParentID ==0))	//önce ana kategorileri getir dedik
+									
+					//gelen kategori büyük Model içinde olacak. kayıtlar da item'ın içinde olacak.
+					{
+						<tr>
+							<td>
+								@Html.DisplayFor(model => item.CategoryID)		
+							</td>
+							<td>
+								<span style="font-size:15px">@Html.DisplayFor(model => item.CategoryName)</span>
+							</td>
+							<td>
+												
+								@if (item.ParentID==0)	//parentID 0'sa ana kategori yazsın
+								{
+									<label style="font-size:15px;background-color:black;color:white;">ANA KATEGORİ</label>
+								}
+							</td>
+							<td>
+								@if (item.Active == true)
+								{
+									<label style="font-size:15px;background-color:green;color:white;">AKTİF</label>
+								}
+								else
+								{
+									<label style="font-size:15px;background-color:red;color:white;">PASİF</label>
+								}
+							</td>
+									<!--Silme ve Düzeltme butonları yapıyoruz. düzeltme CategoryEdit metoduna, silme işlemi de CategoryDelete metoduna gidecek.-->
+								<td>
+									<a asp-action="CategoryEdit" asp-route-id="@item.CategoryID" class="btn btn-primary">DÜZELT</a>
+
+									<a asp-action="CategoryDelete" asp-route-id="@item.CategoryID" class="btn btn-danger">SİL</a>
+								</td>
+								<!-- asp-action:hangi metoda gideceğini söyler -->
+								<!-- asp-route-id ise o metoda gidecek parametreyi söyler.CategoryID,CatgoryName gibi -->
+						</tr>		//tr yi kapat altına foreach yap
+
+						@foreach (var subitem in Model.Where(c => c.ParentID==item.CategoryID)) //burada yukarıda ıtem olduğu için artık subıtem olacak. ve parentID ye bakarken dicem ki bu parentID hangi categoryID'ye eşit. ve daha sonra yukarıdaki <tr yi alıcam. daha sonra da oradaki ıtem'ları subıtem'la değiştiricem.
+		{
+						<tr>
+							<td>
+								@Html.DisplayFor(model => subitem.CategoryID)
+							</td>
+							<td>
+								<span style="font-size:15px">@Html.DisplayFor(model => subitem.CategoryName)</span>
+							</td>
+							<td>
+
+								@if (subitem.ParentID == 0) //parentID 0'sa ana kategori yazsın
+								{
+									<label style="font-size:15px;background-color:black;color:white;">ANA KATEGORİ</label>
+								}
+							</td>
+							<td>
+								@if (subitem.Active == true)
+								{
+									<label style="font-size:15px;background-color:green;color:white;">AKTİF</label>
+								}
+								else
+								{
+									<label style="font-size:15px;background-color:red;color:white;">PASİF</label>
+								}
+							</td>
+							<!--Silme ve Düzeltme butonları yapıyoruz. düzeltme CategoryEdit metoduna, silme işlemi de CategoryDelete metoduna gidecek.-->
+							<td>
+								<a asp-action="CategoryEdit" asp-route-id="@subitem.CategoryID" class="btn btn-primary">DÜZELT</a>
+
+								<a asp-action="CategoryDelete" asp-route-id="@subitem.CategoryID" class="btn btn-danger">SİL</a>
+							</td>
+							<!-- asp-action:hangi metoda gideceğini söyler -->
+							<!-- asp-route-id ise o metoda gidecek parametreyi söyler.CategoryID,CatgoryName gibi -->
+						</tr>
+						}
+					}
+									
+								
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<!-- END SAMPLE TABLE PORTLET-->
+</div>
+			
+			
+
+</div>
+
+<div class="col-md-2 col-lg-2"></div> <!--sayfaya sağdan 2'lik boşluk attık md için ve lg için-->
+
+</div>
+
+</div>

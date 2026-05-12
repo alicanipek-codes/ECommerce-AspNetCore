@@ -1,0 +1,56 @@
+## .NET gitignore
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Sensitive config files — NEVER commit these!
+appsettings.Development.json
+appsettings.Production.json
+
+# Keep appsettings.json but remove sensitive data before committing
+# appsettings.json  ← uncomment this if you want to ignore it completely
+
+# Publish
+**/publish/
+**/PublishProfiles/
+
+# Entity Framework migrations (optional - remove if you want to track)
+# Migrations/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Rider
+.idea/
+
+# Rider & JetBrains
+*.DotSettings.user

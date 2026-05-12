@@ -1,0 +1,814 @@
+﻿
+@model MainPageModel
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/DefaultLayout.cshtml";
+}
+
+<!-- slider area start -->
+<div class="home-1-slider-area">
+	<div class="container">
+		<div class="row">
+			
+			<div class="col-sm-12 col-md-9 col-lg-9 ">
+				<div class="h1-slider">
+					<!-- HOME SLIDER -->
+					<div class="slider-wrap">
+						<div class="fullwidthbanner-container">
+							<div class="home-1">
+								<ul>
+									@foreach (var item in Model.SliderProducts)
+									{
+										<li data-transition="random" data-slotamount="7" data-masterspeed="1000">
+											<img src="/img/resimler/@item.PhotoPath" alt="slide" style="height:150px">
+											<div class="tp-caption large_black sfr carousel-caption-inner" data-x="10" data-y="20" data-speed="1100" data-start="1100" data-easing="easeInOutBack"
+												 style="color:#fff; font-size:18px; letter-spacing: 1px; text-transform: uppercase;background-color:red;">
+												@item.UnitPrice TL
+											</div>
+											<div class="tp-caption large_black sfr carousel-caption-inner" data-x="45" data-y="71" data-speed="1100" data-start="1700" data-easing="easeInOutBack"
+												 style="  font-size: 30px; font-style:italic; font-weight: normal; text-transform: uppercase;color: #fff;font-weight: bold;background-color:red;">
+												@item.ProductName
+											</div>
+											<div class="tp-caption lfb carousel-caption-inner" data-x="130" data-y="160" data-speed="1300" data-start="1700" data-easing="easeInOutBack"
+												 style="">
+												<a href="/Home/CartProcess/@item.ProductID" class="s-btn" style="background: transparent; color: #fff; border: 1px solid #fff; font-weight:700; font-size: 12px; display: inline-block; padding:10px 18px; text-transform: uppercase;background-color:red;">Sepete Ekle</a>
+											</div>
+										</li>
+									}
+
+
+								</ul>
+							</div>
+						</div>
+					</div>
+					<!-- END HOME SLIDER -->
+				</div>
+				<!-- 1st bannar start -->
+				
+				<!-- 1st bannar end -->
+			</div>
+			<!-- Productofday GÜNÜN ÜRÜNÜ-->
+			<div class="col-sm-3 col-md-3 col-lg-3 ">
+				<div class="single-special-products">
+					<h3 class="sp-module-title"><span>Günün Ürünü</span></h3>
+					<div class="all-sp-slides">
+						<!-- SP-SINGLE Product -->
+						<div class="sp-single">
+							<div class="sp-img-area">
+								<img class="first-img" src="~/img/resimler/@Model.Productofday.PhotoPath" alt="" height="150px" />
+								<img class="hover-img" src="~/img/resimler/@Model.Productofday.PhotoPath" alt="" height="150px" />
+								<div class="quick-view-detail">
+									<a href="/Home/Details/@Model.Productofday.ProductID">Detaylar</a>
+								</div>
+								<div class="sp-label-pro sp-label-pro-hot">Özel</div>
+							</div>
+
+			<div class="sp-info-area">
+				<h2 class="product-name"><a title="@Model.Productofday.Notes" href="/Home/Details/@Model.Productofday.ProductID">@Model.Productofday.ProductName</a></h2>
+								
+				<p class="all-prices">
+					<span class="sp-price main-price">@Model.Productofday.UnitPrice Tl</span>
+				</p>
+								<div class="sp-button">
+									<div class="s-button">
+										<a href="/Home/CartProcess/@Model.Productofday.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+									</div>
+									<div class="s-button">
+										<a  data-toggle="tooltip" data-placement="top" title="" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-heart-o"></i> </a>
+									</div>
+									<div class="s-button last-b ">
+										<a href="/Home/Details/@Model.Productofday.ProductID" data-toggle="tooltip" data-placement="top" title="Detaylar" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- SP-SINGLE Product -->
+						<div class="sp-single">
+							<div class="sp-img-area">
+								<img class="first-img" src="/img/all-sp/3.jpg" alt="" />
+								<img class="hover-img" src="/img/all-sp/4.jpg" alt="" />
+								<div class="quick-view-detail">
+									<a href="index.html#">View Detail</a>
+								</div>
+							</div>
+							<div class="sp-info-area">
+								<h2 class="product-name"><a title="Dolor Dignissim Semper" href="index.html#">Et Ultrices Posuere</a></h2>
+								<div class="product-rating">
+									<div class="ratingbox" title="" Rating="3/5">
+										<div style="width:45px" class="stars-orange"></div>
+									</div>
+								</div>
+								<p class="all-prices">
+									<span class="sp-price price-lessprice">$250.00</span>
+									<span class="sp-price main-price">$189.00</span>
+								</p>
+								<div class="sp-button">
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add to cart" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+									</div>
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add favorite" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-heart-o"></i> </a>
+									</div>
+									<div class="s-button last-b ">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- SP-SINGLE Product -->
+						<div class="sp-single">
+							<div class="sp-img-area">
+								<img class="first-img" src="/img/all-sp/5.jpg" alt="" />
+								<img class="hover-img" src="/img/all-sp/6.jpg" alt="" />
+								<div class="quick-view-detail">
+									<a href="index.html#">View Detail</a>
+								</div>
+								<div class="sp-label-pro sp-label-pro-new">New!</div>
+							</div>
+							<div class="sp-info-area">
+								<h2 class="product-name"><a title="Dolor Dignissim Semper" href="index.html#">Dolor Dignissim Semper</a></h2>
+								<div class="product-rating">
+									<div class="ratingbox" title="">
+										<div style="width:25px" class="stars-orange"></div>
+									</div>
+								</div>
+								<p class="all-prices">
+									<span class="sp-price main-price">$389.00</span>
+								</p>
+								<div class="sp-button">
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add to cart" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+									</div>
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add favorite" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-heart-o"></i> </a>
+									</div>
+									<div class="s-button last-b ">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- SP-SINGLE Product -->
+						<div class="sp-single">
+							<div class="sp-img-area">
+								<img class="first-img" src="/img/all-sp/1.jpg" alt="" />
+								<img class="hover-img" src="/img/all-sp/2.jpg" alt="" />
+								<div class="quick-view-detail">
+									<a href="index.html#">View Detail</a>
+								</div>
+								<div class="sp-label-pro sp-label-pro-hot">Hot!</div>
+								<div class="sp-label-percentage">
+									<span class="sp-PricediscountAmount">-$5.00</span>
+								</div>
+
+							</div>
+							<div class="sp-info-area">
+								<h2 class="product-name"><a title="Dolor Dignissim Semper" href="index.html#">Dolor Dignissim Semper</a></h2>
+								<div class="product-rating">
+									<div class="ratingbox" title="" Rating="3/5">
+										<div style="width:45px" class="stars-orange"></div>
+									</div>
+								</div>
+								<p class="all-prices">
+									<span class="sp-price price-lessprice">$250.00</span>
+									<span class="sp-price main-price">$189.00</span>
+								</p>
+								<div class="sp-button">
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add to cart" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+									</div>
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add favorite" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-heart-o"></i> </a>
+									</div>
+									<div class="s-button last-b ">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- SP-SINGLE Product -->
+						<div class="sp-single">
+							<div class="sp-img-area">
+								<img class="first-img" src="/img/all-sp/6.jpg" alt="" />
+								<img class="hover-img" src="/img/all-sp/7.jpg" alt="" />
+								<div class="quick-view-detail">
+									<a href="index.html#">View Detail</a>
+								</div>
+								<div class="sp-label-pro sp-label-pro-hot">Hot!</div>
+								<div class="sp-label-percentage">
+									<span class="sp-PricediscountAmount">-$9.00</span>
+								</div>
+
+							</div>
+							<div class="sp-info-area">
+								<h2 class="product-name"><a title="Dolor Dignissim Semper" href="index.html#">Semper Dolor Dignissim </a></h2>
+								<div class="product-rating">
+									<div class="ratingbox" title="" Rating="3/5">
+										<div style="width:45px" class="stars-orange"></div>
+									</div>
+								</div>
+								<p class="all-prices">
+									<span class="sp-price price-lessprice">$350.00</span>
+									<span class="sp-price main-price">$289.00</span>
+								</p>
+								<div class="sp-button">
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add to cart" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+									</div>
+									<div class="s-button">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="add favorite" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-heart-o"></i> </a>
+									</div>
+									<div class="s-button last-b ">
+										<a href="index.html#" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- slider area end -->
+
+
+<!-- new product area start -->
+<div class="new-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:aqua;color:black">Yeni Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+								
+								@foreach (var item in Model.NewProducts)
+								{
+									<!-- SP-SINGLE Product -->
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:150px"/>
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:150px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot">Yeni</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top"  class="black-tooltip add-to-cart all_src_icon"></a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+								
+								
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+									
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- new product area end -->
+
+
+
+<!-- special product area start -->
+<div class="special-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:forestgreen;color:black">ÖZEL Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.SpecialProducts)
+								{
+									<!-- SP-SINGLE Product -->
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot">Özel</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"></a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- special product area end -->
+
+
+
+<!-- discounted product area start -->
+<div class="discounted-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:orangered;color:black">İndirimli Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.DiscountedProducts)
+								{
+									<!-- SP-SINGLE Product -->
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:#E491C9;color:black">%@item.Discount</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"></a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- discounted product area end -->
+
+<!-- higlihted product area start -->
+<div class="higlihted-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:#FF7F11;color:black">Öne Çıkan Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.HighlightedProducts)
+								{
+									<!-- SP-SINGLE Product -->
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:#C40C0C;color:black">Öne Çıkanlar</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"></a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- higlihted product area end -->
+
+<!-- topseller product area start -->
+<div class="topseller-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:#839705;color:black">Çok Satanlar</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.TopsellerProducts)
+								{
+									<!-- SP-SINGLE Product -->
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:#7AB2B2;
+													 color:white;
+													 height:90px;
+													 width:90px;
+													 border-radius:50%;
+													 font-size:14px;
+
+													 display:flex;
+													 align-items:center;
+													 justify-content:center;
+
+													 text-align:center;
+													 ">
+													Çok Satanlar
+												</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"></a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- topseller product area end -->
+
+<!-- StarProducts area start -->
+<div class="StarProducts-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:purple;color:white">Yıldızlı Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.StarProducts)
+								{
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:grey;color:white">%@item.Discount</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"> </a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- StarProducts product area end -->
+
+<!-- Opportunity area start -->
+
+<div class="Opportunity-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:purple;color:white">Fırsat Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.OpportunityProducts)
+								{
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:grey;color:white">%@item.Discount</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"> </a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Opportunity product area end -->
+
+<!-- Notable area start -->
+
+<div class="Notable-products-area">
+	<div class="container">
+		<div class="row">
+			<div class="col-sm-12 col-md-12 col-lg-12 ">
+				<div class="n-full-products">
+					<div class="all-p-title">
+						<h3 style="background-color:darkblue;color:yellow">Dikkat Çeken Ürünler</h3>
+					</div>
+					<div class="row">
+						<div class="all-new-p">
+							<div class="all-new-single singal-p hom-1">
+
+								@foreach (var item in Model.NotableProducts)
+								{
+									<div class="col-sm-12 col-md-12 col-lg-12">
+										<div class="sp-single">
+											<div class="sp-img-area">
+												<img class="first-img" src="/img/resimler/@item.PhotoPath" alt="" style="height:220px" />
+												<img class="hover-img" src="/img/all-sp/new-p/2.jpg" alt="" style="height:220px" />
+												<div class="quick-view-detail">
+													<a href="/Home/Details/@item.ProductID">Detaylar</a>
+												</div>
+												<div class="sp-label-pro sp-label-pro-hot" style="background-color:grey;color:white">%@item.Discount</div>
+											</div>
+											<div class="sp-info-area">
+												<h2 class="product-name"><a title="@item.Notes" href="/Home/Details/@item.ProductID">@item.ProductName</a></h2>
+												<div class="product-rating">
+													<div class="ratingbox" title="" Rating="3/5">
+														<div style="width:50px" class="stars-orange"></div>
+													</div>
+												</div>
+												<p class="all-prices">
+													<span class="sp-price main-price">@item.UnitPrice</span>
+												</p>
+												<div class="sp-button">
+													<div class="s-button">
+														<a href="/Home/CartProcess/@item.ProductID" data-toggle="tooltip" data-placement="top" title="sepete ekle" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-shopping-cart"></i> </a>
+													</div>
+													<div class="s-button">
+														<a href="" data-toggle="tooltip" data-placement="top" class="black-tooltip add-to-cart all_src_icon"> </a>
+													</div>
+													<div class="s-button last-b ">
+														<a href="/Home/Details/@item.ProductID" data-toggle="tooltip" data-placement="top" title="view detail" class="black-tooltip add-to-cart all_src_icon"> <i class="fa fa-eye"></i> </a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								}
+
+
+							</div>
+						</div>
+						<div class="col-sm-12 col-md-12 col-lg-12">
+							<div class="new-bottom-area">
+								<!-- bannar-1 -->
+								<div class="banner-home-inner">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Notable product area end -->

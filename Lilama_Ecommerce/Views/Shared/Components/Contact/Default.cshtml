@@ -1,0 +1,48 @@
+﻿@model Setting
+
+<!-- footer top area start -->
+<section id="sp-bottom-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-md-12 col-lg-12">
+                <div class="sp-column">
+                    <div class="sp-module">
+                        <h3 class="sp-module-title">
+                            <span>İLETİŞİM</span>
+                        </h3>
+                        <div class="sp-module-content">
+                            <div class="custom">
+                                <div class="t-bottom-content">
+                                    <span style="color:white; margin-right:150px;">
+                                        ADRES : @await Component.InvokeAsync("Address")
+                                    </span>
+                                    <span style="color:white; margin-right:150px;">
+                                        TELEFON : @Model.Telephone
+                                    </span>
+                                    <span style="color:white; margin-right:100px;">
+                                        EMAİL : @Model.Email
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer id="sp-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6 col-md-6">
+                <p>
+                    Copyright &copy; 2026
+                    <a href="http://www.iakademi.com" target="_blank"> İAKADEMİ </a>
+                    Tüm Hakları İakademi46 Grubuna Aittir
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- footer top area end -->
